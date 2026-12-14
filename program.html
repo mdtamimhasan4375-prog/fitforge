@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Program Details — FitForge</title><meta name="description" content="FitForge program details, weekly plan and enrollment."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<section><div class="wrap" id="detail"></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><h2>You may also like</h2></div></div><div class="grid" id="rel"></div></div></section>
+<div class="modal" id="enrollModal"><div class="box"><h3>🎉 You're in!</h3><p class="meta mt" id="enrollMsg"></p>
+<a class="btn mt" href="dashboard.html" style="width:100%;text-align:center">Go to my dashboard</a>
+<button class="btn alt mt" id="closeModal" style="width:100%">Keep browsing</button></div></div>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const id=+new URLSearchParams(location.search).get("id")||1;
+ const p=PROGRAMS.find(x=>x.id===id)||PROGRAMS[0];
+ document.title=p.title+" — FitForge";
+ const weeks=Array.from({length:Math.min(p.weeks,6)},(_,i)=>`<tr><td><b>Week ${i+1}</b></td><td>${["Foundation & technique","Build volume","Add intensity","Progressive overload","Deload & mobility","Test & level up"][i]}</td><td>${3+(i%3)} sessions</td></tr>`).join("");
+ document.getElementById("detail").innerHTML=`
+ <p class="meta"><a href="programs.html">Programs</a> › ${p.cat} › ${p.title}</p>
+ <div class="grid2 mt"><div class="thumb" style="background:${p.grad};height:340px;border-radius:22px;font-size:110px"><span class="tag">${p.cat}</span>${p.icon}</div>
+ <div><h2>${p.title}</h2><p class="meta mt">⭐ ${p.rating} · ${p.reviews.toLocaleString()} reviews · ${p.level} · ${p.weeks} weeks · ~${p.cal} kcal/session</p>
+ <p class="lead mt" style="font-size:17px">${p.desc}</p>
+ <p class="mt">Coach: <a href="trainers.html"><b>${p.trainer}</b></a></p>
+ <p class="price mt">$${p.price} <s>$${p.old}</s> <span class="meta">one-time · 7-day free trial</span></p>
+ <div class="row mt"><button class="btn orange" id="enrollBtn">Enroll now</button>
+ <button class="btn alt" id="saveBtn">${read("saved",[]).includes(p.id)?"♥ Saved":"♡ Save for later"}</button></div>
+ <div class="card mt"><h3>What's included</h3><p class="meta mt">✅ ${p.weeks}-week progressive plan &nbsp; ✅ Video demos for every exercise<br>✅ Weekly coach check-in &nbsp; ✅ Nutrition targets & meal ideas<br>✅ Progress tracking in dashboard &nbsp; ✅ Community support group</p></div>
+ </div></div>
+ <h2 style="margin:44px 0 18px">Weekly plan preview</h2>
+ <div style="overflow-x:auto"><table><tr><th>Week</th><th>Focus</th><th>Sessions</th></tr>${weeks}</table></div>`;
+ document.getElementById("rel").innerHTML=PROGRAMS.filter(x=>x.id!==p.id&&(x.cat===p.cat||x.level===p.level)).slice(0,3).map(pcard).join("");
+ document.getElementById("saveBtn").onclick=e=>toggleSave(p.id,e.target);
+ document.getElementById("enrollBtn").onclick=()=>{let e=read("enrolled",[]);if(!e.includes(p.id))e.push(p.id);store("enrolled",e);
+  document.getElementById("enrollMsg").textContent="You enrolled in "+p.title+" with "+p.trainer+". Day 1 is ready in your dashboard — let's forge it! (Demo enrollment, no payment taken.)";
+  document.getElementById("enrollModal").classList.add("open")};
+ document.getElementById("closeModal").onclick=()=>document.getElementById("enrollModal").classList.remove("open");
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

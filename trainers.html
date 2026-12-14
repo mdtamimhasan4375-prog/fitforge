@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Trainers — FitForge</title><meta name="description" content="Meet the FitForge coaching team."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<section><div class="wrap"><h2>Meet your coaches</h2><p class="sub">Certified, experienced and in your corner every week.</p>
+<div class="toolbar mt"><input class="grow" id="q" placeholder="🔎 Search coaches or specialties…"></div>
+<div class="grid" id="list"></div></div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const q=document.getElementById("q");
+ function render(){const r=TRAINERS.filter(t=>(t.name+" "+t.role+" "+t.spec).toLowerCase().includes(q.value.toLowerCase()));
+  document.getElementById("list").innerHTML=r.length?r.map(t=>`<div class="card"><div class="avatar" style="background:${t.grad}">${t.icon}</div>
+  <h3>${t.name}</h3><p class="meta">${t.role} · ${t.exp} experience</p><p class="meta mt">${t.spec}</p>
+  <p class="mt">⭐ ${t.rating} member rating</p>
+  <div class="row mt"><a class="btn small" href="programs.html?q=${encodeURIComponent(t.name)}">View programs</a>
+  <button class="btn alt small" onclick="toast('Intro call request sent to ${t.name} (demo)')">Book intro call</button></div></div>`).join("")
+  :'<div class="card">No coaches match your search.</div>'}
+ q.addEventListener("input",render);render();
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

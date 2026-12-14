@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — FitForge</title><meta name="description" content="Contact the FitForge team."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<section><div class="wrap"><h2>Contact us</h2><p class="sub">We reply within one business day.</p>
+<div class="grid2 mt"><div class="card"><h3>📍 Visit a gym</h3><p class="meta mt">FitForge Central<br>House 12, Road 5, Dhanmondi<br>Dhaka 1205, Bangladesh</p>
+<p class="meta mt">📧 hello@fitforge.example<br>📞 +880 1700-000000<br>🕐 Open daily 05:00–23:00</p></div>
+<div class="card"><h3>✉️ Send a message</h3><form id="cForm" novalidate>
+<label>Your name</label><input id="cName" placeholder="Your name">
+<label>Email</label><input id="cEmail" type="email" placeholder="you@example.com">
+<label>Topic</label><select id="cTopic"><option>Membership</option><option>Programs</option><option>Personal training</option><option>Billing</option><option>Other</option></select>
+<label>Message</label><textarea id="cMsg" rows="4" placeholder="How can we help?"></textarea>
+<div class="err" id="cErr"></div><button class="btn" type="submit" style="width:100%">Send message</button></form></div></div></div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("cForm").onsubmit=e=>{e.preventDefault();const err=document.getElementById("cErr");
+  if(document.getElementById("cName").value.trim().length<2){err.textContent="Please enter your name.";return}
+  if(!validEmail(document.getElementById("cEmail").value.trim())){err.textContent="Please enter a valid email.";return}
+  if(document.getElementById("cMsg").value.trim().length<10){err.textContent="Please write a message (at least 10 characters).";return}
+  err.textContent="";e.target.reset();toast("Message sent ✅ We'll reply within one business day (demo).")};
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

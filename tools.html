@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitness Tools — FitForge</title><meta name="description" content="BMI and calorie calculators by FitForge."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<section><div class="wrap"><h2>Fitness tools</h2><p class="sub">Quick calculators to plan your training and nutrition.</p>
+<div class="grid2 mt">
+<div class="card"><h3>⚖️ BMI calculator</h3>
+<label>Height (cm)</label><input id="h" type="number" placeholder="e.g. 172" min="80" max="250">
+<label>Weight (kg)</label><input id="w" type="number" placeholder="e.g. 70" min="25" max="350">
+<div class="err" id="bmiErr"></div><button class="btn mt" id="bmiBtn" style="width:100%">Calculate BMI</button>
+<div id="bmiOut" class="mt"></div></div>
+<div class="card" id="calories"><h3>🔥 Daily calorie calculator</h3>
+<label>Age</label><input id="age" type="number" placeholder="e.g. 28" min="10" max="100">
+<label>Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select>
+<label>Height (cm)</label><input id="h2" type="number" placeholder="e.g. 172">
+<label>Weight (kg)</label><input id="w2" type="number" placeholder="e.g. 70">
+<label>Activity level</label><select id="act"><option value="1.2">Sedentary (desk job)</option><option value="1.375">Light (1–3 workouts/week)</option><option value="1.55" selected>Moderate (3–5 workouts/week)</option><option value="1.725">Active (6–7 workouts/week)</option></select>
+<div class="err" id="calErr"></div><button class="btn orange mt" id="calBtn" style="width:100%">Calculate calories</button>
+<div id="calOut" class="mt"></div></div></div>
+<div class="card mt"><h3>💧 Daily water target</h3><p class="meta mt">A simple rule: 35 ml per kg of body weight. Enter your weight:</p>
+<div class="row mt"><input id="ww" type="number" placeholder="Weight (kg)" style="max-width:220px"><button class="btn alt" id="waterBtn">Calculate</button><b id="waterOut"></b></div></div>
+</div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const $=id=>document.getElementById(id);
+ $("bmiBtn").onclick=()=>{const h=+$("h").value,w=+$("w").value;
+  if(!h||!w||h<80||h>250||w<25||w>350){$("bmiErr").textContent="Please enter a valid height (80–250 cm) and weight (25–350 kg).";$("bmiOut").innerHTML="";return}
+  $("bmiErr").textContent="";const bmi=w/((h/100)**2);
+  const cat=bmi<18.5?"Underweight":bmi<25?"Healthy weight ✅":bmi<30?"Overweight":"Obese";
+  $("bmiOut").innerHTML=`<p class="price">BMI ${bmi.toFixed(1)}</p><p class="meta">Category: <b>${cat}</b>. Healthy range is 18.5–24.9. <a href="programs.html"><b>Find a program →</b></a></p>`;toast("BMI calculated: "+bmi.toFixed(1))};
+ $("calBtn").onclick=()=>{const a=+$("age").value,h=+$("h2").value,w=+$("w2").value;
+  if(!a||!h||!w){$("calErr").textContent="Please fill in age, height and weight.";$("calOut").innerHTML="";return}
+  $("calErr").textContent="";const bmr=10*w+6.25*h-5*a+($("sex").value==="m"?5:-161);
+  const tdee=Math.round(bmr*+$("act").value);
+  $("calOut").innerHTML=`<p class="price">${tdee.toLocaleString()} kcal/day</p><p class="meta">Maintenance calories. Fat loss: <b>${(tdee-450).toLocaleString()}</b> · Muscle gain: <b>${(tdee+300).toLocaleString()}</b> kcal/day.</p>`;toast("Calorie target ready 🔥")};
+ $("waterBtn").onclick=()=>{const w=+$("ww").value;if(!w){toast("Enter your weight first");return}
+  $("waterOut").textContent="≈ "+(w*35/1000).toFixed(1)+" litres/day 💧"};
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

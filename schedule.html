@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class Schedule — FitForge</title><meta name="description" content="Book FitForge live classes."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<section><div class="wrap"><h2>Today's live classes</h2><p class="sub">Book your spot — full classes join the waitlist.</p>
+<div class="row mt" id="days"></div>
+<div style="overflow-x:auto" class="mt"><table><tr><th>Time</th><th>Class</th><th>Trainer</th><th>Room</th><th>Level</th><th>Spots</th><th></th></tr><tbody id="rows"></tbody></table></div>
+<p class="meta mt">Your bookings appear in <a href="dashboard.html"><b>your dashboard</b></a>.</p></div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const days=["Today","Tomorrow","Wed","Thu","Fri","Sat","Sun"];let day="Today";
+ const booked=()=>read("bookings",[]);
+ function drawDays(){document.getElementById("days").innerHTML=days.map(d=>`<button class="chip ${d===day?"on":""}" data-d="${d}">${d}</button>`).join("");
+  document.querySelectorAll("#days .chip").forEach(b=>b.onclick=()=>{day=b.dataset.d;drawDays();render()})}
+ function render(){const b=booked();
+  document.getElementById("rows").innerHTML=CLASSES.map((c,i)=>{const key=day+"|"+c.time+"|"+c.name;const isB=b.includes(key);
+   return `<tr><td><b>${c.time}</b></td><td>${c.name}</td><td>${c.trainer}</td><td>${c.room}</td><td>${c.level}</td>
+   <td>${c.spots===0?'<span style="color:#f87171"><b>Full</b></span>':c.spots+" left"}</td>
+   <td><button class="btn small ${isB?"alt":""}" data-i="${i}">${isB?"✓ Booked — cancel":c.spots===0?"Join waitlist":"Book spot"}</button></td></tr>`}).join("");
+  document.querySelectorAll("#rows button").forEach(btn=>btn.onclick=()=>{const c=CLASSES[+btn.dataset.i];const key=day+"|"+c.time+"|"+c.name;let b=booked();
+   if(b.includes(key)){b=b.filter(x=>x!==key);toast("Booking cancelled for "+c.name)}
+   else{b.push(key);toast(c.spots===0?"Added to waitlist for "+c.name+" ⏳":"Booked: "+c.name+" at "+c.time+" ("+day+") 🎉")}
+   store("bookings",b);render()})}
+ drawDays();render();
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

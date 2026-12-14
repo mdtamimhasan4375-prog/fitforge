@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing — FitForge</title><meta name="description" content="FitForge membership plans."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<section><div class="wrap"><div style="text-align:center"><h2>Simple pricing</h2><p class="sub">Start free for 7 days. Cancel anytime.</p>
+<div class="switch mt"><button id="mBtn" class="on">Monthly</button><button id="yBtn">Yearly −40%</button></div></div>
+<div class="grid mt" id="plans" style="margin-top:36px"></div>
+<p class="meta" style="text-align:center;margin-top:26px">Demo checkout — no real payment is taken. Questions? <a href="faq.html"><b>Read the FAQ</b></a>.</p></div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const PLANS=[{name:"Starter",m:12,desc:"For self-guided training",feats:["<b>All</b> on-demand workouts","Workout tracking","Community access","1 program at a time"]},
+ {name:"Pro",m:24,pop:1,desc:"Most popular for real results",feats:["Everything in Starter","<b>Unlimited</b> programs","Live classes daily","Weekly coach check-in","Nutrition targets"]},
+ {name:"Elite",m:49,desc:"1-on-1 coaching",feats:["Everything in Pro","<b>Personal coach</b> assigned","Custom meal plan","Monthly progress review call","Priority support"]}];
+ let yearly=false;
+ function render(){document.getElementById("plans").innerHTML=PLANS.map(p=>{const price=yearly?Math.round(p.m*12*.6):p.m;
+  return `<div class="card plan ${p.pop?"pop":""}">${p.pop?'<span class="pop-tag">MOST POPULAR</span>':""}
+  <h3>${p.name}</h3><p class="meta">${p.desc}</p><p class="price mt">$${price}<span class="meta">/${yearly?"year":"month"}</span></p>
+  <ul>${p.feats.map(f=>"<li>✅ "+f+"</li>").join("")}</ul>
+  <button class="btn ${p.pop?"orange":"alt"}" style="width:100%" onclick="choosePlan('${p.name}')">Start 7 days free</button></div>`}).join("")}
+ window.choosePlan=n=>{store("plan",n);toast(n+" plan selected — create your free account to continue");setTimeout(()=>location.href="signup.html",900)};
+ const m=document.getElementById("mBtn"),y=document.getElementById("yBtn");
+ m.onclick=()=>{yearly=false;m.classList.add("on");y.classList.remove("on");render()};
+ y.onclick=()=>{yearly=true;y.classList.add("on");m.classList.remove("on");render()};
+ render();
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

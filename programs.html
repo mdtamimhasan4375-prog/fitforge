@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workout Programs — FitForge</title><meta name="description" content="Browse FitForge coached workout programs with search, filters and sorting."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<section><div class="wrap"><h2>Workout programs</h2><p class="sub">Search, filter by goal and level, and sort by price or rating.</p>
+<div class="toolbar mt"><input class="grow" id="q" placeholder="🔎 Search programs or coaches…">
+<select id="cat"><option value="">All goals</option></select>
+<select id="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+<select id="sort"><option value="pop">Most popular</option><option value="rating">Highest rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="weeks">Shortest first</option></select></div>
+<div class="row" id="chips" style="margin-bottom:22px"></div>
+<p class="meta" id="count"></p><div class="grid mt" id="list"></div>
+<div id="empty" class="card" style="display:none;text-align:center"><div style="font-size:44px">🔎</div><h3 class="mt">No programs match</h3><p class="meta">Try a different search or clear the filters.</p><button class="btn mt" id="clearBtn">Clear filters</button></div>
+</div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const P=new URLSearchParams(location.search);
+ const q=document.getElementById("q"),cat=document.getElementById("cat"),level=document.getElementById("level"),sort=document.getElementById("sort");
+ [...new Set(PROGRAMS.map(p=>p.cat))].forEach(c=>cat.insertAdjacentHTML("beforeend",`<option>${c}</option>`));
+ q.value=P.get("q")||""; if(P.get("cat"))cat.value=P.get("cat");
+ const chips=["","Strength","Weight Loss","Yoga & Mobility","Cardio","Sports"];
+ function drawChips(){document.getElementById("chips").innerHTML=chips.map(c=>`<button class="chip ${cat.value===c?"on":""}" data-c="${c}">${c||"All"}</button>`).join("");
+  document.querySelectorAll("#chips .chip").forEach(b=>b.onclick=()=>{cat.value=b.dataset.c;render()})}
+ function render(){let r=PROGRAMS.filter(p=>(!cat.value||p.cat===cat.value)&&(!level.value||p.level===level.value)&&
+   (p.title+" "+p.trainer+" "+p.cat).toLowerCase().includes(q.value.toLowerCase()));
+  if(sort.value==="rating")r.sort((a,b)=>b.rating-a.rating); if(sort.value==="low")r.sort((a,b)=>a.price-b.price);
+  if(sort.value==="high")r.sort((a,b)=>b.price-a.price); if(sort.value==="weeks")r.sort((a,b)=>a.weeks-b.weeks);
+  if(sort.value==="pop")r.sort((a,b)=>b.reviews-a.reviews);
+  document.getElementById("list").innerHTML=r.map(pcard).join("");
+  document.getElementById("count").textContent=r.length+" program"+(r.length===1?"":"s")+" found";
+  document.getElementById("empty").style.display=r.length?"none":"block"; drawChips();}
+ [q,cat,level,sort].forEach(el=>el.addEventListener("input",render));
+ document.getElementById("clearBtn").onclick=()=>{q.value=cat.value=level.value="";sort.value="pop";render()};
+ render();
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

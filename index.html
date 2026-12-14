@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym & Fitness Coaching — FitForge</title><meta name="description" content="FitForge: coached workout programs, live classes, trainers and nutrition tools."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<div class="hero"><div class="wrap hero-grid"><div>
+<span class="badge">🔥 84,000+ members training this week</span>
+<h1>Forge a <em>stronger</em> you, one <span class="o">workout</span> at a time.</h1>
+<p class="lead">Coached programs for strength, fat loss, mobility and endurance — in the gym or at home, with live classes and real human coaches.</p>
+<form class="searchbar" id="heroSearch"><input id="heroQ" placeholder="Search programs… e.g. strength, yoga, HIIT"><button class="btn" type="submit">Search</button></form>
+<p class="meta">Popular: <a href="programs.html?cat=Strength"><b>Strength</b></a> · <a href="programs.html?cat=Weight%20Loss"><b>Weight Loss</b></a> · <a href="programs.html?cat=Yoga%20%26%20Mobility"><b>Yoga</b></a> · <a href="schedule.html"><b>Live classes</b></a></p>
+<div class="stats"><div><b>120+</b><span>Programs</span></div><div><b>84k</b><span>Members</span></div><div><b>4.9★</b><span>Avg. rating</span></div><div><b>38</b><span>Expert coaches</span></div></div>
+</div><div class="hero-card"><h3 style="text-align:center">🎯 This week's goal</h3>
+<div class="ring"><div><span><b>78%</b><small class="meta">4 of 5 workouts</small></span></div></div>
+<p class="meta" style="text-align:center">Next: <b>Upper Body Power</b> · Today 18:00 with Marcus</p>
+<a class="btn orange" href="schedule.html" style="width:100%;text-align:center;margin-top:16px">Book a live class</a>
+<a class="btn alt" href="dashboard.html" style="width:100%;text-align:center;margin-top:10px">Open my dashboard</a></div></div></div>
+
+<section><div class="wrap"><div class="sec-head"><div><h2>Train your way</h2><p class="sub">Every goal has a coached path — pick yours.</p></div><a class="btn alt" href="programs.html">All programs →</a></div>
+<div class="grid4" id="cats"></div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><h2>Featured programs</h2><p class="sub">Highest rated by members this month.</p></div></div>
+<div class="grid" id="featured"></div></div></section>
+
+<section style="background:var(--surface)"><div class="wrap"><div class="sec-head"><div><h2>How FitForge works</h2></div></div>
+<div class="grid"><div class="card"><div style="font-size:40px">🎯</div><h3 class="mt">1. Set your goal</h3><p class="meta">Strength, fat loss, mobility or endurance — take the 2-minute assessment and get a matched program.</p></div>
+<div class="card"><div style="font-size:40px">📅</div><h3 class="mt">2. Follow the plan</h3><p class="meta">Daily workouts, live classes and nutrition targets, adjusted weekly by your coach.</p></div>
+<div class="card"><div style="font-size:40px">📈</div><h3 class="mt">3. See the progress</h3><p class="meta">Track workouts, streaks, weight and strength PRs in your dashboard.</p></div></div>
+<div style="text-align:center;margin-top:34px"><a class="btn" href="signup.html">Start 7 days free</a> <a class="btn alt" href="pricing.html">See pricing</a></div></div></section>
+
+<section><div class="wrap"><div class="sec-head"><div><h2>Member results</h2></div></div>
+<div class="grid"><div class="card"><p>⭐⭐⭐⭐⭐</p><p class="mt">"Lost 9 kg in 8 weeks with Lean in 8 — the coach check-ins kept me honest every single day."</p><p class="meta mt"><b>Rahim U.</b> · Dhaka</p></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p class="mt">"My deadlift went from 100 to 160 kg on Forge Strength. Programming is genuinely elite."</p><p class="meta mt"><b>Daniel K.</b> · Berlin</p></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p class="mt">"Morning Mobility fixed my back pain from desk work. 15 minutes a day changed everything."</p><p class="meta mt"><b>Ayesha S.</b> · Kuala Lumpur</p></div></div></div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const cats=[["🏋️","Strength","Build muscle & power"],["🔥","Weight Loss","Burn fat, keep muscle"],["🧘","Yoga & Mobility","Move pain-free"],["⚡","Cardio","Conditioning & endurance"]];
+ document.getElementById("cats").innerHTML=cats.map(c=>`<a class="card" href="programs.html?cat=${encodeURIComponent(c[1])}"><div style="font-size:38px">${c[0]}</div><h3 class="mt">${c[1]}</h3><p class="meta">${c[2]}</p><p class="mt"><b>${PROGRAMS.filter(p=>p.cat===c[1]).length} programs →</b></p></a>`).join("");
+ document.getElementById("featured").innerHTML=[...PROGRAMS].sort((a,b)=>b.rating-a.rating||b.reviews-a.reviews).slice(0,3).map(pcard).join("");
+ document.getElementById("heroSearch").onsubmit=e=>{e.preventDefault();location.href="programs.html?q="+encodeURIComponent(document.getElementById("heroQ").value)};
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

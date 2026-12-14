@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Dashboard — FitForge</title><meta name="description" content="Your FitForge training dashboard."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<section><div class="wrap"><div class="row sp"><div><h2 id="hello">My dashboard</h2><p class="sub" id="planLine"></p></div>
+<div class="row"><a class="btn alt" href="schedule.html">Book a class</a><button class="btn" id="logoutBtn">Log out</button></div></div>
+
+<div class="grid4 mt" style="margin-top:30px">
+<div class="card"><p class="meta">🔥 Day streak</p><p class="price" id="streak">12 days</p></div>
+<div class="card"><p class="meta">🏋️ Workouts done</p><p class="price" id="wcount">0</p></div>
+<div class="card"><p class="meta">⏱️ Active minutes</p><p class="price">1,240</p></div>
+<div class="card"><p class="meta">⚖️ Weight</p><p class="price">72.4 kg <span class="meta">−2.1</span></p></div></div>
+
+<div class="grid2 mt">
+<div class="card"><h3>📊 Workouts this week</h3><div class="bars" id="bars" style="margin-bottom:30px"></div>
+<p class="meta">Goal: 5 sessions · <b id="goalPct"></b></p><div class="progress mt"><i id="goalBar"></i></div></div>
+<div class="card"><h3>➕ Log a workout</h3>
+<label>Workout</label><input id="logName" placeholder="e.g. Upper body strength">
+<label>Minutes</label><input id="logMins" type="number" placeholder="45" min="1" max="600">
+<div class="err" id="logErr"></div><button class="btn mt" id="logBtn" style="width:100%">Add to log</button>
+<ul id="logList" class="mt" style="list-style:none;padding:0"></ul></div></div>
+
+<div class="grid2 mt">
+<div class="card"><h3>🎓 My programs</h3><div id="myPrograms" class="mt"></div></div>
+<div class="card"><h3>📅 My class bookings</h3><div id="myBookings" class="mt"></div>
+<h3 style="margin-top:26px">♥ Saved programs</h3><div id="mySaved" class="mt"></div></div></div>
+
+<div class="card mt"><h3>⚙️ Account settings</h3>
+<label>Display name</label><input id="setName" placeholder="Your name">
+<label>Weekly workout goal</label><select id="setGoal"><option>3</option><option>4</option><option selected>5</option><option>6</option></select>
+<button class="btn mt" id="saveSettings">Save settings</button></div>
+</div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const user=read("user",null);
+ document.getElementById("hello").textContent=user?("Welcome back, "+user.name+" 💪"):"My dashboard (demo)";
+ document.getElementById("planLine").textContent="Plan: "+read("plan","Pro")+" · Member since 2026";
+ if(user)document.getElementById("setName").value=user.name;
+ const mins=[45,0,60,40,0,75,30],days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+ document.getElementById("bars").innerHTML=mins.map((m,i)=>`<div class="bar" style="height:${Math.max(6,m/75*100)}%" title="${m} min"><span>${days[i]}</span></div>`).join("");
+ const done=mins.filter(m=>m>0).length,goal=+read("goal",5);
+ document.getElementById("goalPct").textContent=done+" of "+goal+" done";
+ document.getElementById("goalBar").style.width=Math.min(100,done/goal*100)+"%";
+ function renderLog(){const log=read("log",[{name:"Lower body strength",mins:60},{name:"Morning mobility",mins:15}]);
+  document.getElementById("wcount").textContent=48+log.length;
+  document.getElementById("logList").innerHTML=log.slice(-5).reverse().map((l,i)=>`<li class="row sp" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>✅ ${l.name}</span><span class="meta">${l.mins} min</span></li>`).join("")||'<li class="meta">No workouts logged yet.</li>'}
+ renderLog();
+ document.getElementById("logBtn").onclick=()=>{const n=document.getElementById("logName").value.trim(),m=+document.getElementById("logMins").value;
+  if(n.length<2||!m){document.getElementById("logErr").textContent="Enter a workout name and minutes.";return}
+  document.getElementById("logErr").textContent="";const log=read("log",[]);log.push({name:n,mins:m});store("log",log);
+  document.getElementById("logName").value=document.getElementById("logMins").value="";renderLog();toast("Workout logged 💪 Keep the streak alive!")};
+ const enrolled=read("enrolled",[1]);
+ document.getElementById("myPrograms").innerHTML=enrolled.length?enrolled.map(id=>{const p=PROGRAMS.find(x=>x.id===id);if(!p)return"";
+  return `<div class="row sp" style="padding:12px 0;border-bottom:1px solid var(--line)"><span>${p.icon} <b>${p.title}</b><br><small class="meta">Week 3 of ${p.weeks} · ${p.trainer}</small></span><a class="btn small" href="program.html?id=${p.id}">Continue</a></div>
+  <div class="progress" style="margin-bottom:8px"><i style="width:${Math.round(3/p.weeks*100)}%"></i></div>`}).join("")
+  :'<p class="meta">No programs yet. <a href="programs.html"><b>Browse programs →</b></a></p>';
+ const bookings=read("bookings",[]);
+ document.getElementById("myBookings").innerHTML=bookings.length?bookings.map(b=>{const[d,t,n]=b.split("|");
+  return `<p style="padding:8px 0;border-bottom:1px solid var(--line)">📅 <b>${n}</b> · ${d} ${t}</p>`}).join("")
+  :'<p class="meta">No bookings yet. <a href="schedule.html"><b>Book a class →</b></a></p>';
+ const saved=read("saved",[]);
+ document.getElementById("mySaved").innerHTML=saved.length?saved.map(id=>{const p=PROGRAMS.find(x=>x.id===id);
+  return p?`<p style="padding:8px 0;border-bottom:1px solid var(--line)">${p.icon} <a href="program.html?id=${p.id}"><b>${p.title}</b></a> · $${p.price}</p>`:""}).join("")
+  :'<p class="meta">Nothing saved yet — tap ♡ on any program.</p>';
+ document.getElementById("saveSettings").onclick=()=>{const n=document.getElementById("setName").value.trim();
+  if(n.length<2){toast("Please enter a display name");return}
+  store("user",{name:n,email:user?user.email:""});store("goal",document.getElementById("setGoal").value);
+  document.getElementById("hello").textContent="Welcome back, "+n+" 💪";toast("Settings saved ✅")};
+ document.getElementById("logoutBtn").onclick=()=>{store("user",null);toast("Logged out (demo). See you at the next workout!");setTimeout(()=>location.href="index.html",900)};
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>

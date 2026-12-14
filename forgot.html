@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forgot password — FitForge</title><meta name="description" content="Reset your FitForge password."><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="programs.html">Programs</a><a href="trainers.html">Trainers</a><a href="schedule.html">Schedule</a><a href="pricing.html">Pricing</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+<div class="auth"><div class="card"><div style="text-align:center"><div style="font-size:44px">🏋️</div>
+<h2>Forgot password</h2><p class="meta mt">Demo only — your password is never sent, stored or logged.</p></div>
+<form id="authForm" novalidate>
+<label>Email</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+<div class="err" id="err"></div><button class="btn" style="width:100%" type="submit">Send reset link</button></form>
+<div id="done" class="card mt" style="display:none;text-align:center">📧 Reset link sent (demo). Check your inbox, then <a href="login.html"><b>log in</b></a>.</div>
+<p class="meta mt" style="text-align:center">Remembered it? <a href="login.html"><b>Log in</b></a></p></div></div>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("authForm").onsubmit=e=>{e.preventDefault();
+  const err=document.getElementById("err"),email=document.getElementById("email").value.trim();
+  if(!validEmail(email)){err.textContent="Please enter a valid email address.";return}
+  
+  
+  
+  err.textContent="";
+  
+  
+  toast('If that email has an account, a reset link is on its way (demo).');document.getElementById('done').style.display='block';
+ };
+});
+</script><footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html">Fit<span>Forge</span><i>.</i></a><p class="meta" style="margin-top:12px;max-width:300px">Forge a stronger you — coached programs, live classes and nutrition guidance for every level.</p></div>
+<div><h4>Train</h4><a href="programs.html">Programs</a><a href="schedule.html">Class schedule</a><a href="trainers.html">Trainers</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Tools</h4><a href="tools.html">BMI calculator</a><a href="tools.html#calories">Calorie calculator</a><a href="dashboard.html">My dashboard</a><a href="signup.html">Create account</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Log in</a></div></div>
+<p class="meta" style="margin-top:34px">© <span id="yr"></span> FitForge. Demo website — login is front-end only, no credentials are sent or stored. Always consult a doctor before starting a new exercise program.</p></div></footer>
+<script src="script.js"></script></body></html>
